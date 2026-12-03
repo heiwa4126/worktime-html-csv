@@ -6,7 +6,7 @@
 const {
 	parseWorktimeHtmlToData,
 	toWideArray,
-	toCSVString,
+	toCSVString
 } = require("@heiwa4126/worktime-html-csv/browser");
 const { readFileSync } = require("node:fs");
 const { Window } = require("happy-dom");

@@ -53,7 +53,7 @@ console.log(toCSVString(wideArray));
 const {
 	parseWorktimeHtmlToData,
 	toWideArray,
-	toCSVString,
+	toCSVString
 } = require("@heiwa4126/worktime-html-csv");
 const { readFileSync } = require("fs");
 

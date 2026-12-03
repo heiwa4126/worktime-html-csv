@@ -7,7 +7,7 @@
 import {
 	parseWorktimeHtmlToData,
 	toCSVString,
-	toWideArray,
+	toWideArray
 } from "@heiwa4126/worktime-html-csv/browser";
 import { Window } from "happy-dom";
 import { readFileSync } from "node:fs";

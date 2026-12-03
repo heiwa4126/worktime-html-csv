@@ -10,7 +10,7 @@ export default defineConfig({
 		coverage: {
 			exclude: ["tests/testUtils.ts"],
 			reporter: ["lcov", "json", "text"],
-			reportsDirectory: "./coverage/browser", // ← 出力先を指定
-		},
-	},
+			reportsDirectory: "./coverage/browser" // ← 出力先を指定
+		}
+	}
 });

@@ -28,8 +28,8 @@ export default defineConfig([
 		dts: true,
 		outExtensions: fixCjsExtension,
 		outputOptions: {
-			banner,
-		},
+			banner
+		}
 	},
 	// Node.js 用CLI. ESMのみ
 	// バンドルなし、外部パッケージのバンドルなし
@@ -43,7 +43,7 @@ export default defineConfig([
 		sourcemap: false,
 		dts: false,
 		minify: true,
-		outExtensions: fixCjsExtension,
+		outExtensions: fixCjsExtension
 	},
 	// DOM版ライブラリ(DOMを直接読みに行く)
 	// Node.jsではESM/CJS両対応。ブラウザではESMのみ使える
@@ -59,8 +59,8 @@ export default defineConfig([
 		dts: true,
 		outExtensions: fixCjsExtension,
 		outputOptions: {
-			banner,
-		},
+			banner
+		}
 	},
 	// DOM版(DOMを直接読みに行く)
 	// ブラウザ版でのみ動作する「クラシックスクリプト」。IIFE形式(globalNameで指定)
@@ -81,7 +81,7 @@ export default defineConfig([
 			// outExtensionsでは対応できない。hello.iife.global.js になる
 			// [name] はエントリファイル名 (hello) に置き換わります
 			entryFileNames: "[name].global.js",
-			banner,
-		},
-	},
+			banner
+		}
+	}
 ]);

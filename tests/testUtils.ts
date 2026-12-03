@@ -19,9 +19,9 @@ export function setupLineEndingMatcher() {
 						: "改行コード以外に差分があります。\n受信: " +
 							normalize(received) +
 							"\n期待: " +
-							normalize(expected),
+							normalize(expected)
 			};
-		},
+		}
 	});
 }
 
@@ -54,7 +54,7 @@ export function parseExpectedCsvToRows(csv: string): WorktimeRow[] {
 				process,
 				date: (dateCols[i] || "").trim(),
 				hours: Number((cols[i + 2] || "").trim()),
-				orderName: "間接作業時間オーダー", // テストデータより固定
+				orderName: "間接作業時間オーダー" // テストデータより固定
 			});
 		}
 	}

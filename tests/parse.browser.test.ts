@@ -7,7 +7,7 @@ import {
 	parseCsvToArray,
 	parseExpectedCsvToRows,
 	readFileSync,
-	type WorktimeRow,
+	type WorktimeRow
 } from "./testUtils.js";
 
 import { setupLineEndingMatcher } from "./testUtils.js";

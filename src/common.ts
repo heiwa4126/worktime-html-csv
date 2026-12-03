@@ -13,18 +13,18 @@ export interface WorktimeRow {
 // 年月取得の共通関数
 export function getYearMonth(
 	doc: Document,
-	getValue: (el: Element | null) => string,
+	getValue: (el: Element | null) => string
 ): { year: string; month: string } {
 	return {
 		year: getValue(doc.getElementById("vD_SYORI_Y4")),
-		month: getValue(doc.getElementById("vD_SYORI_MM")),
+		month: getValue(doc.getElementById("vD_SYORI_MM"))
 	};
 }
 
 // --- 共通ロジック: ヘッダ・インデックス・行データ抽出 ---
 export function getHeaders(row: Element): string[] {
 	return Array.from((row as Element)?.querySelectorAll?.("th,td") || []).map(
-		(th) => (th as Element).textContent?.trim() || "",
+		(th) => (th as Element).textContent?.trim() || ""
 	);
 }
 
@@ -42,7 +42,7 @@ export function getHeaderIndexes(headers: string[]) {
 		time:
 			headers.findIndex((h) => h.includes("工数詳細")) !== -1
 				? headers.findIndex((h) => h.includes("工数詳細"))
-				: headers.findIndex((h) => h.includes("工数")),
+				: headers.findIndex((h) => h.includes("工数"))
 	};
 }
 
@@ -60,7 +60,7 @@ export function extractWorktime(
 	indexes: ReturnType<typeof getHeaderIndexes>,
 	year: string,
 	month: string,
-	currentDate: string,
+	currentDate: string
 ): WorktimeRow | null {
 	const dateRaw = cells[indexes.date]?.textContent?.trim() || "";
 	let date = currentDate;
@@ -76,7 +76,7 @@ export function extractWorktime(
 		process: cells[indexes.process]?.textContent?.trim() || "",
 		date,
 		hours,
-		orderName: cells[indexes.orderName]?.textContent?.trim() || "",
+		orderName: cells[indexes.orderName]?.textContent?.trim() || ""
 	};
 }
 
@@ -214,12 +214,12 @@ export function groupByOrderAndProcess(rows: WorktimeRow[]): Map<string, Worktim
  */
 export function formatDataRows(
 	groupMap: Map<string, WorktimeGroup>,
-	dates: string[],
+	dates: string[]
 ): (string | number)[][] {
 	const data: (string | number)[][] = [];
 	// 製造オーダと工程でソート
 	const sortedGroups = Array.from(groupMap.values()).sort(
-		(a, b) => a.order.localeCompare(b.order) || a.process.localeCompare(b.process),
+		(a, b) => a.order.localeCompare(b.order) || a.process.localeCompare(b.process)
 	);
 	for (const g of sortedGroups) {
 		const arr: (string | number)[] = [g.order, g.process];

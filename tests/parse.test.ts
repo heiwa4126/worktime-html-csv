@@ -8,7 +8,7 @@ import {
 	htmlPath,
 	parseCsvToArray,
 	parseExpectedCsvToRows,
-	type WorktimeRow,
+	type WorktimeRow
 } from "./testUtils.js";
 
 import { setupLineEndingMatcher } from "./testUtils.js";
